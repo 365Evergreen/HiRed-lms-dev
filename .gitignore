@@ -1,0 +1,3 @@
+# Ignore everything in home directory - this repo should not be tracking files here
+*
+!.gitignore
