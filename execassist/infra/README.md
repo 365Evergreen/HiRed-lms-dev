@@ -6,7 +6,9 @@ Quick notes:
 - Site Scripts: `/infra/site-scripts/meeting-pack-sitescript.json` - creates `Meetings` and `Document Reviews` lists and enables Document Sets feature.
 - PnP: `/infra/pnp/provisioning.xml` - example provisioning template for lists and fields. Use PnP PowerShell `Apply-PnPProvisioningTemplate` to apply.
 - SharePoint list templates: `/infra/sharepoint/*.json` - list definitions that can be applied via PnP or SharePoint REST.
-- Convenience script: `/infra/scripts/apply-provisioning.ps1` - PowerShell helper to apply PnP templates or register site scripts/designs (see comments for admin steps).
+- Convenience scripts:
+  - `/infra/scripts/apply-provisioning.ps1` - PowerShell helper to apply PnP templates or register site scripts/designs (see comments for admin steps).
+  - `/infra/scripts/create-and-provision-site.ps1` - Full flow to create a new site collection (tenant admin), enable Document Sets, and apply the PnP provisioning template. Run from a tenant admin account with `PnP.PowerShell` installed.
 - Dataverse tables: `/infra/dataverse/*.table.json` - examples of table schemas; import via solutions or Power Platform CLI.
 - API: `/api/graph-proxy` - sample Azure Functions proxy for Microsoft Graph. Replace token handling with Managed Identity retrieval in production.
 
