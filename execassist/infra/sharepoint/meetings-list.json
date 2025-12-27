@@ -1,0 +1,13 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/sp/list.json",
+  "Title": "Meetings",
+  "Description": "Meeting orchestrator list used to trigger pack provisioning",
+  "Fields": [
+    { "InternalName": "PackId", "DisplayName": "PackId", "Type": "Text" },
+    { "InternalName": "MeetingName", "DisplayName": "MeetingName", "Type": "Text" },
+    { "InternalName": "MeetingDate", "DisplayName": "MeetingDate", "Type": "DateTime" },
+    { "InternalName": "Category", "DisplayName": "Category", "Type": "Choice", "Choices": ["Executive","Finance","HR"] },
+    { "InternalName": "PackStatus", "DisplayName": "PackStatus", "Type": "Choice", "Choices": ["Draft","Ready","Published"] },
+    { "InternalName": "ReviewRequired", "DisplayName": "ReviewRequired", "Type": "Boolean" }
+  ]
+}
