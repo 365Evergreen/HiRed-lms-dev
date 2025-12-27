@@ -9,6 +9,15 @@ Quick notes:
 - Convenience scripts:
   - `/infra/scripts/apply-provisioning.ps1` - PowerShell helper to apply PnP templates or register site scripts/designs (see comments for admin steps).
   - `/infra/scripts/create-and-provision-site.ps1` - Full flow to create a new site collection (tenant admin), enable Document Sets, and apply the PnP provisioning template. Run from a tenant admin account with `PnP.PowerShell` installed.
+  - Supports three auth modes:
+    1. Interactive tenant admin: omit `-ClientId` and `-ClientSecret` and run `Connect-PnPOnline -Interactive`.
+    2. Delegated interactive with custom client id: pass `-ClientId <id>` (requires public client flows or proper redirect URIs and admin consent).
+    3. App-only (recommended for automation): pass `-ClientId <id> -ClientSecret <secret> -Tenant <tenantId>` (requires Application permissions such as `Sites.FullControl.All` and admin consent). Use the client secret securely (env vars or secret stores).
+  - Example (app-only, non-interactive):
+    ```powershell
+    $env:AZ_CLIENT_SECRET = '<secret>'
+    .\create-and-provision-site.ps1 -TenantAdminUrl 'https://<tenant>-admin.sharepoint.com' -SiteUrl 'https://<tenant>.sharepoint.com/sites/ExecAssist' -Owner 'admin@tenant' -ClientId '<clientId>' -ClientSecret $env:AZ_CLIENT_SECRET -Tenant '<tenantId>' -ApplyTemplate
+    ```
 - Dataverse tables: `/infra/dataverse/*.table.json` - examples of table schemas; import via solutions or Power Platform CLI.
 - API: `/api/graph-proxy` - sample Azure Functions proxy for Microsoft Graph. Replace token handling with Managed Identity retrieval in production.
 
