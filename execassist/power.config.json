@@ -2,7 +2,7 @@
   "appId": "6b3a8d1f-310b-4eeb-8f6e-9a7de2de88db",
   "appDisplayName": "ExecAssist",
   "description": "Executive Briefing Code App (PWA)",
-  "environmentId": "Default-7a5bf294-6ae8-47c4-b0c4-b2f9166d7a3f",
+  "environmentId": "ee9ffbbc-b17a-e277-b534-1496799d04c5",
   "buildPath": "dist",
   "buildEntryPoint": "index.html",
   "logoPath": "Default",
