@@ -24,6 +24,7 @@ This file lists the tenant/site IDs, environment variables, and deployment setti
 
 ## Local development tips
 - Frontend: create `.env.local` in the project root and add `VITE_API_BASE=http://localhost:7071/api` (or your functions URL). Do NOT check `.env.local` into source control.
+- Control service worker registration: add `VITE_ENABLE_SW=false` in `.env.local` to disable registering the service worker for Power Apps deployments; set to `true` (default) for public hosting where SW is desired. See `.env.example`.
 - Azure Functions (local): use `local.settings.json` under your Functions project with keys like `AzureWebJobsStorage`, `FUNCTIONS_WORKER_RUNTIME= node`, and any Graph auth vars necessary for local service principal auth.
 - To authenticate `pac` CLI for pushing to Power Apps: run `pac auth create --deviceCode` and follow the device code flow.
 

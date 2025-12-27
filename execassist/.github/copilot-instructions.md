@@ -17,6 +17,7 @@ Purpose: Short, actionable guidance for AI agents working on this repo — archi
 
 ## Important gotcha — Power Apps & service workers ⚠️
 - When the app is hosted inside Power Apps (host domains like `powerapps.powerplatformusercontent.com`), service worker registration may be blocked and will fail to fetch `sw.js` (400/403). To avoid load failures, the app detects Power Apps host and **skips SW registration** (see `src/pwa/register-sw.ts`).
+- You can also control SW registration at build time with the `VITE_ENABLE_SW` env flag (set `VITE_ENABLE_SW=false` when deploying inside Power Apps). See `.env.example` and `docs/config.md`.
 - If you see `SW registration failed` or `Code app failed to load` errors in the Power Apps player, confirm the host detection and skip behavior rather than attempting to force registration.
 
 ## Deployment notes 🔁
